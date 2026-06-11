@@ -1,0 +1,407 @@
+```html
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Gerencial PISCC</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body{
+    background:#f4f7fa;
+}
+
+.card-hover{
+    transition: all .3s ease;
+}
+
+.card-hover:hover{
+    transform: translateY(-5px);
+}
+
+.animate-progress{
+    animation: fillBar 2s ease-in-out;
+}
+
+@keyframes fillBar{
+    from{width:0}
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="max-w-7xl mx-auto p-6">
+
+    <!-- HEADER -->
+    <div class="bg-gradient-to-r from-emerald-800 via-green-700 to-green-500 text-white p-8 rounded-3xl shadow-xl">
+
+        <div class="flex justify-between items-center flex-wrap">
+
+            <div>
+                <h1 class="text-4xl font-bold">
+                    Dashboard Gerencial PISCC
+                </h1>
+
+                <p class="mt-2 text-green-100">
+                    Municipio de El Rosal 2024 - 2028
+                </p>
+            </div>
+
+            <div class="text-7xl opacity-30">
+                📊
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- KPIs -->
+    <div class="grid md:grid-cols-3 gap-6 mt-6">
+
+        <div class="bg-white p-6 rounded-3xl shadow-lg card-hover">
+
+            <div class="flex justify-between items-center">
+
+                <div>
+                    <h3 class="text-gray-500">
+                        Avance Global
+                    </h3>
+
+                    <p class="text-4xl font-bold text-green-600">
+                        68.5%
+                    </p>
+                </div>
+
+                <div class="text-5xl">
+                    📈
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-lg card-hover">
+
+            <div class="flex justify-between items-center">
+
+                <div>
+                    <h3 class="text-gray-500">
+                        Ruta Crítica
+                    </h3>
+
+                    <p class="text-4xl font-bold text-red-600">
+                        3
+                    </p>
+                </div>
+
+                <div class="text-5xl">
+                    🚨
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-lg card-hover">
+
+            <div class="flex justify-between items-center">
+
+                <div>
+                    <h3 class="text-gray-500">
+                        Presupuesto Ejecutado
+                    </h3>
+
+                    <p class="text-4xl font-bold text-blue-600">
+                        54.2%
+                    </p>
+                </div>
+
+                <div class="text-5xl">
+                    💰
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- PROGRESO GENERAL -->
+    <div class="bg-white p-6 rounded-3xl shadow-lg mt-6">
+
+        <div class="flex justify-between mb-3">
+            <span class="font-semibold">
+                Cumplimiento General
+            </span>
+
+            <span class="font-bold text-green-600">
+                68.5%
+            </span>
+        </div>
+
+        <div class="w-full bg-gray-200 rounded-full h-6">
+
+            <div
+                class="bg-gradient-to-r from-green-500 to-emerald-700 h-6 rounded-full animate-progress"
+                style="width:68.5%">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GRÁFICOS -->
+    <div class="grid lg:grid-cols-2 gap-6 mt-6">
+
+        <div class="bg-white p-6 rounded-3xl shadow-lg">
+
+            <h2 class="font-bold text-lg mb-4">
+                Avance por Problemática
+            </h2>
+
+            <canvas id="graficoAvance"></canvas>
+
+        </div>
+
+        <div class="bg-white p-6 rounded-3xl shadow-lg">
+
+            <h2 class="font-bold text-lg mb-4">
+                Ruta Crítica
+            </h2>
+
+            <canvas id="graficoRuta"></canvas>
+
+        </div>
+
+    </div>
+
+    <!-- TABLA -->
+    <div class="bg-white rounded-3xl shadow-lg mt-6 overflow-hidden">
+
+        <div class="bg-gray-100 p-5">
+
+            <h2 class="font-bold text-lg">
+                Matriz de Seguimiento
+            </h2>
+
+        </div>
+
+        <table class="w-full">
+
+            <thead class="bg-gray-200">
+
+                <tr>
+
+                    <th class="p-4 text-left">
+                        Código
+                    </th>
+
+                    <th class="p-4 text-left">
+                        Problemática
+                    </th>
+
+                    <th class="p-4 text-left">
+                        Avance
+                    </th>
+
+                    <th class="p-4 text-left">
+                        Ruta
+                    </th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr class="hover:bg-green-50">
+
+                    <td class="p-4">EST-01</td>
+
+                    <td class="p-4">
+                        Consumo de Alcohol
+                    </td>
+
+                    <td class="p-4">
+
+                        <div class="w-full bg-gray-200 rounded-full">
+
+                            <div class="bg-green-500 text-white text-center rounded-full"
+                                 style="width:55%">
+                                55%
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="p-4">
+                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full">
+                            ALTA
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr class="hover:bg-green-50">
+
+                    <td class="p-4">EST-02</td>
+
+                    <td class="p-4">
+                        Intolerancia
+                    </td>
+
+                    <td class="p-4">
+
+                        <div class="w-full bg-gray-200 rounded-full">
+
+                            <div class="bg-blue-500 text-white text-center rounded-full"
+                                 style="width:75%">
+                                75%
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="p-4">
+                        <span class="bg-yellow-100 text-yellow-700 px-3 py-1 rounded-full">
+                            MEDIA
+                        </span>
+                    </td>
+
+                </tr>
+
+                <tr class="hover:bg-green-50">
+
+                    <td class="p-4">EST-03</td>
+
+                    <td class="p-4">
+                        Hurto a Personas
+                    </td>
+
+                    <td class="p-4">
+
+                        <div class="w-full bg-gray-200 rounded-full">
+
+                            <div class="bg-red-500 text-white text-center rounded-full"
+                                 style="width:30%">
+                                30%
+                            </div>
+
+                        </div>
+
+                    </td>
+
+                    <td class="p-4">
+                        <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full">
+                            ALTA
+                        </span>
+                    </td>
+
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<script>
+
+const avance = document.getElementById('graficoAvance');
+
+new Chart(avance, {
+
+    type: 'bar',
+
+    data: {
+
+        labels: [
+            'Alcohol',
+            'Intolerancia',
+            'Hurto'
+        ],
+
+        datasets: [{
+
+            label: 'Avance %',
+
+            data: [
+                55,
+                75,
+                30
+            ],
+
+            borderRadius: 10
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        plugins: {
+
+            legend: {
+                display: false
+            }
+
+        }
+
+    }
+
+});
+
+
+const ruta = document.getElementById('graficoRuta');
+
+new Chart(ruta, {
+
+    type: 'doughnut',
+
+    data: {
+
+        labels: [
+            'Alta',
+            'Media',
+            'Baja'
+        ],
+
+        datasets: [{
+
+            data: [
+                3,
+                2,
+                5
+            ]
+
+        }]
+
+    },
+
+    options: {
+
+        responsive: true,
+
+        cutout: '70%'
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
+```
